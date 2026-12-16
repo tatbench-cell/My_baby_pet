@@ -174,4 +174,3 @@ currentRoom = null;
 gameScreen.classList.add('hidden');
 lobbyScreen.classList.remove('hidden');
 });
-});
