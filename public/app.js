@@ -97,43 +97,45 @@ function updateUI() {
 if (!currentRoom) return;
 roomCodeDisplay.textContent = currentRoom.code;
 
+
 const age = currentRoom.age || 1;
 const mod10 = age % 10;
 const mod100 = age % 100;
 const ageLabel = (mod10 === 1 && mod100 !== 11) ? 'год' : (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) ? 'года' : 'лет';
-const titlePrefix = currentRoom.hasGirlfriend && currentRoom.gfName ? `${currentRoom.petName} и ${currentRoom.gfName}` : currentRoom.petName;
-petBadge.textContent = ${titlePrefix} • ${age} ${ageLabel};
+const titlePrefix = currentRoom.hasGirlfriend && currentRoom.gfName ? (currentRoom.petName + ' и ' + currentRoom.gfName) : currentRoom.petName;
+petBadge.textContent = titlePrefix + ' • ' + age + ' ' + ageLabel;
 
 const emoji = typeEmojis[currentRoom.petType] || '🐱';
 petAvatar.textContent = emoji;
-petAvatar.className = pet-avatar ${age < 6 ? 'baby' : age < 18 ? 'teen' : 'adult'} ${currentRoom.isSleeping ? 'sleeping' : ''};
+const stageClass = age < 6 ? 'baby' : age < 18 ? 'teen' : 'adult';
+const sleepClass = currentRoom.isSleeping ? ' sleeping' : '';
+petAvatar.className = 'pet-avatar ' + stageClass + sleepClass;
 
 if (currentRoom.hasGirlfriend) {
   gfAvatar.textContent = emoji;
-gfAvatar.className = 'pet-avatar gf adult';
+  gfAvatar.className = 'pet-avatar gf adult';
 } else {
   gfAvatar.classList.add('hidden');
 }
 
 if (currentRoom.isAway) {
   awayBanner.classList.remove('hidden');
-  awayText.textContent = ${currentRoom.petName} исполнилось 18 лет! Ушёл гулять во взрослую жизнь на 2 дня и скоро вернётся с сюрпризом...;
+  awayText.textContent = currentRoom.petName + ' исполнилось 18 лет! Ушёл гулять во взрослую жизнь на 2 дня и скоро вернётся с сюрпризом...';
 } else {
   awayBanner.classList.add('hidden');
 }
 
-barHunger.style.width = ${currentRoom.hunger}%;
-barHappiness.style.width = ${currentRoom.happiness}%;
-barEnergy.style.width = ${currentRoom.energy}%;
+barHunger.style.width = currentRoom.hunger + '%';
+barHappiness.style.width = currentRoom.happiness + '%';
+barEnergy.style.width = currentRoom.energy + '%';
 
 logList.innerHTML = '';
 (currentRoom.log || []).slice(0, 10).forEach(entry => {
   const li = document.createElement('li');
   const timeStr = new Date(entry.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  li.textContent = [${timeStr}] ${entry.text};
+  li.textContent = '[' + timeStr + '] ' + entry.text;
   logList.appendChild(li);
 });
-}
 
 foodBtns.forEach(btn => {
 btn.addEventListener('click', () => {
