@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>My Baby Pet</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lobbyScreen" class="screen">
+    <div class="card">
+      <div class="logo-emoji">🐾</div>
+      <h1>My Baby Pet</h1>
+      <p class="subtitle">Общий питомец на двоих — растите вместе без доната</p>
+<div class="form-group">
+    <label>Выберите малыша</label>
+    <div id="petSelector" class="pet-selector">
+      <button type="button" class="pet-choice active" data-type="cat">🐱 Котёнок</button>
+      <button type="button" class="pet-choice" data-type="dog">🐶 Щенок</button>
+      <button type="button" class="pet-choice" data-type="capy">🦫 Капибара</button>
+      <button type="button" class="pet-choice" data-type="dragon">🐲 Дракончик</button>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <input id="inputPetName" type="text" maxlength="18" placeholder="Имя малыша (например, Барсик)" autocomplete="off">
+  </div>
+
+  <button id="btnCreate" class="btn btn-primary">Завести питомца</button>
+
+  <div class="divider">или присоединиться к паре</div>
+
+  <div class="join-box">
+    <input id="inputCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-значный код" autocomplete="off">
+    <button id="btnJoin" class="btn btn-secondary">Войти</button>
+  </div>
+
+  <p id="lobbyError" class="error-text hidden"></p>
+  <p id="meLabel" class="me-label"></p>
+</div>
+
+<main class="room-stage">
+  <div id="petBadge" class="pet-badge">Барсик • 1 год</div>
+
+  <div id="petArea" class="pet-area">
+    <div id="petAvatar" class="pet-avatar">🐱</div>
+    <div id="gfAvatar" class="pet-avatar gf hidden">🐱</div>
+  </div>
+
+  <div id="awayBanner" class="away-banner hidden">
+    <h3>🎒 Ушёл во взрослую жизнь!</h3>
+    <p id="awayText">Малышу исполнилось 18 лет, он ушёл гулять на 2 дня и скоро вернётся с сюрпризом...</p>
+    <button id="btnFastReturn" class="btn btn-secondary" style="margin-top: 10px;">⏩ Промотать 2 дня (тест)</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span>🍎 Сытость</span>
+      <div class="bar"><div id="barHunger" class="fill hunger"></div></div>
+    </div>
+    <div class="stat-item">
+      <span>💖 Счастье</span>
+      <div class="bar"><div id="barHappiness" class="fill happiness"></div></div>
+    </div>
+    <div class="stat-item">
+      <span>⚡ Бодрость</span>
+      <div class="bar"><div id="barEnergy" class="fill energy"></div></div>
+    </div>
+  </div>
+
+  <div class="fridge-box">
+    <div class="fridge-title">🧊 Бесплатный холодильник (без ограничений)</div>
+    <div class="food-row">
+      <button class="food-btn" data-food="Яблоко 🍎">🍎 Яблоко</button>
+      <button class="food-btn" data-food="Молоко 🥛">🥛 Молоко</button>
+      <button class="food-btn" data-food="Рыбка 🐟">🐟 Рыбка</button>
+      <button class="food-btn" data-food="Тортик 🍰">🍰 Тортик</button>
+    </div>
+  </div>
+
+  <div class="actions-row">
+    <button id="btnPlay" class="action-btn">🎾 Поиграть</button>
+    <button id="btnSleep" class="action-btn">😴 Спать</button>
+    <button id="btnGrow" class="action-btn">🎂 +1 год</button>
+  </div>
+
+  <div class="log-box">
+    <div class="log-title">📖 Дневник родителей</div>
+    <ul id="logList" class="log-list"></ul>
+ </div>
+</main>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
