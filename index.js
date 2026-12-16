@@ -141,7 +141,7 @@ const now = Date.now();
 const actor = userName || 'Кто-то из родителей';
 
 if (room.isAway && type !== 'fastForwardReturn') return;
-[16.12.2026 9:24] Prizrak: if (type === 'feed') {
+  if (type === 'feed') {
   room.isSleeping = false;
   room.hunger = Math.min(100, room.hunger + 22);
   room.happiness = Math.min(100, room.happiness + 5);
